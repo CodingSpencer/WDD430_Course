@@ -1,0 +1,45 @@
+React Preparation Notes
+- React was by Facebook (Jordan Walke)
+
+Why Vite (https://vite.dev/guide/why)
+- Build tooling have struggled to keep up with web applications as they've grown in size and complexity
+- Vite split the work bundlers uses to accomplish into two parts:
+	- Dependncies (libraries that rarely change) are pre-bundled once using fast native tooling
+	- Source code (application code) is served on-demand over native ESM. The browser loads only what it needs and Vite transforms each file as requested.
+- These changes meant dev server startup was almost instant
+- When a file is edited, Vite uses HMR (Hot Module Replacement) over native ESM to update just that module without a full page reload or requiring a rebuild
+- Bundle-based Dev Server, the entire application is bundled before it can be served
+- ESM-based Dev Server, modules are served on-demand as the browser requests them
+
+Thinking in React (https://react.dev/learn/thinking-in-react)
+- Building a User Interface get broken into 3 Parts for React
+	- Part One: Break apart the app into components
+	- Part Two: Describe the visual states for each of your components
+	- Part Three: Connect your components together so data can flow through them
+- Step 1:
+	- Identify parts on the UI and break them into a component hierarchy
+		- Keep in mind separation of concerns, CSS class selectors, and design layers
+	- If JSON is well-structured, you'll often find it naturally maps to the component structure
+- Step 2 (Build a Static Version in React):
+	- Will want to use components that reuse other components and pass data using props
+		- Props are a way of passing data from parent to child.
+	- Don't use state when building the static version of the app
+	- Can build "top-down" (main housing component first) or "bottom-up" smaller components that make up sections in the main housing component
+- Step 3 (Identify Minimal State):
+	- Three identifiers to determine state:
+		- Changes over time
+		- Not passed in from a parent via props
+		- Can't be computed based on existing state or props
+	- Props are like arguments to a function and state is like a component's memory
+		- They're different, but they work together
+- Step 4 (Identfy where state should live):
+	- Identify which component is responsible for changing this state or owns the state
+	- Find the common parent component between the multiple components that use it
+- Step 5 (Add inverse data flow):
+	-Track with onChange responses	
+
+React Tutorial for Beginners (https://www.youtube.com/watch?v=SqcY0GlETPk&t=1216s)
+- Can use Vite to build React projects
+- Can use Bootstrap to assist with CSS
+- XML changes into code that injects HTML
+
