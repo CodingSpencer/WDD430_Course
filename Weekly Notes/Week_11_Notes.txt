@@ -1,0 +1,34 @@
+CI/CD Pipelines for Team Project Stacks (Tips from Gemini & Podcast by Muse)
+- Stacks for Team Project:
+	- Node.js, Astro, TypeScript, and SQLite
+	- Astro is the tool the builds the pages (Printer)
+	- Node.js is the what talks to the server (Kitchen that serves and prepares an order)
+	- Typescript checks values and has extra rules (Recipe Checker)
+	- SQLite holds all the data in one notebook file (notebook)
+- Continous Deployment (CD) & Continous Intergration (CI) is the Pipeline
+	- Like a proof reader before a new version is implemented
+	- Checks (Step 1):
+		- Typescript and astro have their own native checks
+	- Testing (Step 2):
+		- This is testing the code with fake data to try to ensure functions work for real users
+		- Should use a fake database for testing
+	- Build (Step 3):
+		- /dist is finished folder with ready to show web pages
+	- Make sure you have a lock file that keeps the packages and tools the same
+	- Strategies for Pipeline:
+		- 1. Single Virtual Private Server: Rented remote computer (like a small shop - keeps everything in one place)
+			- Pros: Keeps everything in the same place, consistent pricing, and easy backups
+			- Cons: Upkeep and upscaling can be difficult
+		- 2. Docker Container + Volume: Have all requirements in one taped-up box that works with everything (paired with a separate storage folder so data stays safe)
+			- Pros: Easy to copy to new devices and etc.
+			- Cons: File ownership can be hard
+		- 3. Edge Pages + Remote SQLite: Static pages served from a fast global network, connecting to a hosted SQLite database over the internet
+			- Pros: Fast page loads worldwide, avoids local storage limits on serverless hosts, and includes managed database backups
+			- Cons: Does take time to send data back and forth over the network, and adds an outside database service to manage
+		- 4. Frontend + Separate API: Website interface hosted on one service while the Node.js and SQLite backend runs on its own separate server
+			- Pros: Frontend and backend can be updated or scaled independently, and database logic stays isolated
+			- Cons: Requires extra setup for security/permissions between the two services and means managing two separate deployments
+- Three General Rules for Pipelines:
+	1. Protect real data: Never let your pipeline touch real data (use practice notebook)
+	2. Test your backup: Backup the database and check to ensure correct (could be blank photocopy)
+	3. Deploy cleanly: A new version should either fully replace previous version or rolling back clearly

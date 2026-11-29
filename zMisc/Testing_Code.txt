@@ -1,0 +1,122 @@
+Testing Code Review
+1. Test Types: What Goes Where?
+	- Unit Tests (Vitest)
+		- Best for verifying business logic in isolation
+		- Ex.:
+			- Price calculations + discount rules
+			- Data validation rules
+			- Pure mapping and transformative logic
+	- Intergration Tests:
+		- Best for verifying collaboration between parts
+		- Ex.:
+			- UI form + validate + submit handler
+			- Route + loader + rendered state
+			- Component + API client wiring
+	- End-to-End (E2E) Tests (Playwright)
+		- Best for verifying critical user journeys in a real browser
+		- Ex.:
+			- Login and redirect flow
+			- Add item to cart and checkout
+			- Submit assignment and confirm success page
+2. What are Unit Tests actually testing?
+	- Focus on:
+		- Correct output for valid input
+		- Edge cases (empty values, extremes, boundaries)
+		- Failure behavior (throws/rejects/returns error object)
+		- Branch coverage of important decisions (if/else logic)
+	- Generally not testing:
+		- browser rendering
+		- framework internals
+		- third-party libraries
+		- implementation details that might change during refactor
+3. Mocking: When It Helps and When It Hurts
+	- Mocking means replacing real dependencies (API calls, DB access, timers, etc.) with controlled fakes in tests
+	- Good reasons to mock:
+		- Dependency is slow or flaky
+		- Dependency is expensive or external (payment API, email service, etc.)
+		- You need deterministic behavior for edge/failure scenarios
+	- Common mocking problems:
+		- Over-mocking: tests pass but app fails in real usage
+		- Brittle tests: tied to intenal calls rather than behavior
+		- False confidence: mock setup does not match real API behavior
+		- High maintenance: every refactor breaks tests for the wrong reason
+4. Code Structure & Testability
+	- Test quality depends on code structure
+	- Architecture that usually increases mocking:
+		- Large functions that do UI updates, API calls, and business rules all in one place
+		- Hidden dependencies imported directly deep inside modules
+		- Tight coupling to framework/global APIs in core logic
+		- Classes/modules that create their own dependencies instead of receiving them
+	- Architecture that usually decreases mocking:
+		- Pure core logic: keep calculations/decisions in pure functions
+		- dependency injection: pass dependencies (API client, clock, storage) as arguments
+		- Thin adapters: isolate framework/browser APIs in small boundary modules
+		- Clear layers: domain logic -> application/service layer -> infrastructure/UI
+	- Organize for easier testing
+		1. Put rules and decisions in functions that take data and return data
+		2. Keep side effects at boundaries (network, storagem DOM, timers)
+		3. Test pure rules with unit tests (no mocks)
+		4. Test boundaries and wiring with intergration tests (minimal mocks)
+		5. Cover critical workflows with small number of E2E tests
+	Mini Exercise: Refactor for testability
+		export async function placeOrder({
+			total = Number(document.querySelector('#total')?.textContent ?? 0),
+			token = localStorage.getItem('token'),
+			request = fetch,
+		} = {}) {
+			if (!token) return { ok: false, reason: 'not-authenticated' };
+			if (total <= 0) return { ok: false, reason: 'empty-cart' };
+			
+			const response = await request('/api/orders', {
+				method: 'POST',
+				headers: { Authorization: 'Bearer ${token}' },
+				body: JSON.stringify({ total }),
+			});
+			
+			if (!response.ok) return { ok: false, reason: 'api-failed' };
+			return { ok: true };
+		}
+	Unit Tests: Check missing token returns (tests one if rule) and zero or negative total returns (tests one validation)
+	Intergration Tests: Failed HTTP response returns (tests a flow process) and valid DOM total and successful response return (network call and response)
+5. Assignment: Test Strategy Decisions
+	- Scenario Examples (Best Primary Test Type)
+		- A function that computes shipping price from weight, distance, and shipping tier (Unit test)
+		- A registration page that validates password rules and then submits to /api/register. (Intergration test)
+		- A user logs in, creates a task, marks it complete, and sees it in “Completed”. (E2E test)
+		- A utility that normalizes phone numbers. (Unit test)
+		- A checkout button should disable while payment request is pending. (E2E test)
+6. Assignment: Write Focused Tests
+	Part A: Unit test design
+		4 Unit Tests for "canSubmitOrder"
+			describe('canSubmitOrder', () => {
+				it('returns false at the zero boundary for cartTotal', () => {
+					expect(canSubmitOrder(0, true, true)).toBe(false);
+				});
+				
+				it('returns false when cartTotal is negative', () => {
+					expect(canSubmitOrder(-15, true, true)).toBe(false);
+				});
+				
+				it('returns false when hasAddress is false', () => {
+					expect(canSubmitOrder(49.99, true, false)).toBe(false);
+					
+				it('returns true when cart requirements are all met', () => {
+					expect(canSubmitOrder(49.99, true, true)).toBe(true);
+				});
+			});
+	Part B: Intergration test design
+		Intergration Test for CheckoutForm
+			Sucessful Checkout (Success Path)
+				Preconditions: User state has valid auth token & a non-empty cart total, CheckoutForm renders in a clean DOM, and submitOrder resolves with "ok: true"
+				User Actions: Fill required form fields (all of them) and submit the form (click or submit the checkout form)
+				Assertions: Field validation errors do not appear, submitOrder is called once, and success UI renders (confirmation message or order summary)
+			Missing Required Fields (Failure Path)
+				Preconditions: CheckoutForm renderwith required fields empty
+				User Actions: Leave one or more required fields blank and submit form
+				Assertions: Error messages appear, submitOrder is not called, and Success UI does not render
+	Part C: Mocking reflection
+		Mock the submitOrder boundary for connecting to the database or payment. This would allow the other tests to run without the external items needing to be fully set up.
+Short Wrap Up:
+Specific code structure helps assist with direct and well-structured tests. Knowing when to use each type of test and how to structure them creates a more predictable product for developers. Knowing exactly how many tests can be difficult, but testing the most common areas is a great place to start. I want to ensure that moving forward the structure I use in my coding makes testing easier.
+
+
