@@ -1,0 +1,12 @@
+Choosing Between Server-Side Rendering (SSR), Static Site Generation (SSG), & Client-Side Rendering (CSR)
+- Client-Side Rendering (CSR)
+	- Browser downloads a JS bundle first, runs it, and fetches data from an API before painting most of the UI
+		- Best for: Logged-in dashboards, rich interactive workspaces, or apps where SEO does not matter
+		- Trade-off: Slower initial load and blank/loading states on slow connections, plus more client JS
+- Server-Side Rendering (SSR)
+	- Server builds the HTML for a request dynamically (often pulling fresh database data and strong SEO
+		- Best for: Personalized pages, fast-changing feeds, or public pages needing up-to-date data and strong SEO
+		- Trade-off: Higher server compute and potentially slower Time to First Byte (TTFB) if database queries are slow or uncached
+- Static Site Generation (SSG)
+	- Best for: Marketing pages, documentation, blogs, or content that rarely changes between deploys
+	- Trade-off: Stale data until rebuilt or revalidated, and impractical if you have millions of unique pages built all at once
