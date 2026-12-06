@@ -1,0 +1,55 @@
+Documenting Architecture Decisions
+- Why Traditional Architecture Documentation Fails in Agile
+    - Decisions evolve over time: Agile architecture isn't decided all at once
+    - Big specs go stale and unread: Massive spec documents are hard to maintain, are often not updated, and can be too bulky to read.
+    - New team members can miss out on why decisions were made
+- Can keep on the coding repo
+- Will want to contain the following:
+    - Title
+    - Context
+    - Decision
+    - Status
+    - Consequences
+
+Twelve Factor App
+- Core Goals & Context
+    - Use setup automation to speed up developer onboarding
+    - Maintain a clean contract with the underlying OS
+    - Minimize gaps between development and production to sipport continous deployment
+- The Twelve Factors
+    - 1. Codebase: Once codebase tracked in version control
+    - 2. Dependencies: Explicitly declare every dependency
+    - 3. Config: Keep configuration that varies between deployments
+    - 4. Backing Services: Keep third party services where they can be swapped out
+    - 5. Build, release, run: Make sure each stage is strictly distinct
+    - 6. Processes: Run the app as one or more stateless, share-nothing processes
+    - 7. Port binding: Make the app self-contained by binding to a port and exporting services over HTTP/network protocals rather than external web server
+    - 8. Concurrency: Scale out by adding more processes of specific types
+    - 9. Disposability: Design processes to start up fast and shutdown gracefully
+    - 10. Dev/prod party: Keep dev, staging, and production close across time
+    - 11. Logs: Treat logs as unbuffered event streams written to stdout rather than managing the log files inside the app
+    - 12. Admin processes: Run one-off admin or maintenance tasks
+
+Team Project Requirements
+1. Core Technical Requirements
+    - Functionality & Reliability
+    - Code Quality & Typescript
+    - Accessibilty & Performance
+    - Testing & CI/CD
+    - Advanced Features
+2. Documentation & Submission Deliverables
+    - Main Branch: Final code will need to be pushed there
+    - README & /docs Folder:
+        - README clear enough for a fresh setup in less than 10 minutes
+        - A complete /docs directory containing architecture diagrams
+    - Final Presentation/Demo:
+        - Submit one recorded team video Demo
+3. Grading Breakdown
+    - Core Functionality & Reliability: 20%
+    - Technical Complexity: 20%
+    - Type Safety & Quality: 15%
+    - UX, Accessibility & Performance: 15%
+    - Testing & DevOps: 15%
+    - Documentation (ADRs): 15%
+4. Week 13 Peer Review 
+    - An anonymous Week 13 peer review evaluates your technical ("hard") and teamwork ("soft") contributions
